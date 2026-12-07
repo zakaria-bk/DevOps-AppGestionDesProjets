@@ -8,6 +8,15 @@ pipeline {
     stage('Checkout') {
       steps { git branch: 'main', url: 'https://github.com/zakaria-bk/DevOps-AppGestionDesProjets.git' }
     }
+    stage('SonarQube Analysis') {
+      steps {
+        dir('backend') {
+          withSonarQubeEnv('sonarqube') {
+            sh 'mvn -B clean package -DskipTests sonar:sonar -Dsonar.projectKey=gestion-projets-backend -Dsonar.projectName=gestion-projets-backend'
+          }
+        }
+      }
+    }
     stage('Build images') {
       steps {
         sh 'docker build -t $DOCKERHUB_USER/gestion-projets-backend:$TAG -t $DOCKERHUB_USER/gestion-projets-backend:latest ./backend'
