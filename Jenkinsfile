@@ -12,7 +12,7 @@ pipeline {
       steps {
         dir('backend') {
           withSonarQubeEnv('sonarqube') {
-            sh 'mvn -B clean package -DskipTests sonar:sonar -Dsonar.projectKey=gestion-projets-backend -Dsonar.projectName=gestion-projets-backend'
+            sh 'mvn -B clean package -DskipTests org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=gestion-projets-backend -Dsonar.projectName=gestion-projets-backend'
           }
         }
       }
